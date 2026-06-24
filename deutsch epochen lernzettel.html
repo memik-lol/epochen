@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Literaturepochen – Abitur Lernzettel</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap');
+  :root {
+    --bg: #0f0f13; --surface: #1a1a22; --border: #2e2e3a;
+    --text: #e8e6f0; --muted: #8884a0; --accent: #c9a84c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.6; }
+  header { padding: 36px 20px 18px; text-align: center; border-bottom: 1px solid var(--border); }
+  header h1 { font-family: 'Playfair Display', serif; font-size: clamp(24px,5vw,40px); color: var(--accent); margin-bottom: 6px; }
+  header p { color: var(--muted); font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; }
+
+  .content { padding: 16px 14px 60px; max-width: 860px; margin: 0 auto; }
+
+  /* Epoch cards */
+  .epoch-card { margin-bottom: 20px; border-radius: 12px; border: 1px solid var(--border); overflow: hidden; }
+  .epoch-header { padding: 16px 18px 12px; display: flex; align-items: flex-start; gap: 12px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .epoch-dot { width: 13px; height: 13px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+  .epoch-name { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; line-height: 1.2; margin-bottom: 2px; }
+  .epoch-years { font-size: 12px; color: var(--muted); }
+  .epoch-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .tag { padding: 2px 9px; border-radius: 10px; font-size: 11px; font-weight: 500; border: 1px solid; }
+  .toggle-icon { font-size: 22px; color: var(--muted); margin-left: auto; margin-top: 2px; transition: transform 0.25s; flex-shrink: 0; }
+  .epoch-card.open .toggle-icon { transform: rotate(45deg); }
+  .epoch-body { display: none; padding: 0 18px 18px; border-top: 1px solid var(--border); }
+  .epoch-card.open .epoch-body { display: block; }
+
+  .sec { margin-top: 16px; }
+  .sec-label { font-size: 10px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .sec-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .merkmale { display: flex; flex-wrap: wrap; gap: 6px; }
+  .merkmal { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; font-size: 13px; }
+
+  .vertreter-list { display: flex; flex-direction: column; gap: 7px; }
+  .vertreter { background: rgba(255,255,255,0.04); border-radius: 8px; padding: 8px 12px; font-size: 13px; border-left: 3px solid; }
+  .vname { font-weight: 600; }
+  .vwork { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+  .geschichte-box { background: rgba(255,255,255,0.03); border-radius: 8px; padding: 12px 14px; font-size: 13px; color: #ccc; border-left: 3px solid var(--accent); }
+  .geschichte-box ul { padding-left: 16px; }
+  .geschichte-box li { margin-bottom: 3px; }
+
+  .tip-box { background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.25); border-radius: 8px; padding: 12px 14px; font-size: 13px; }
+  .tip-box ul { padding-left: 16px; }
+  .tip-box li { margin-bottom: 4px; }
+
+  /* Comparisons */
+  .compare-section { margin-top: 36px; }
+  .compare-title { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--accent); margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .compare-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .compare-card h4 { font-family: 'Playfair Display', serif; font-size: 15px; margin-bottom: 12px; color: var(--accent); }
+  .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .vs-side { background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px 12px; border-left: 3px solid; }
+  .vs-side h5 { font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+  .vs-side ul { padding-left: 14px; font-size: 12px; color: #bbb; }
+  .vs-side li { margin-bottom: 3px; }
+  @media(max-width:500px){ .vs-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Literaturepochen</h1>
+  <p>Abitur Lernzettel · Mündliche Nachprüfung Deutsch eAN</p>
+</header>
+
+<div class="content">
+
+<!-- BAROCK -->
+<div class="epoch-card" onclick="this.classList.toggle('open')">
+  <div class="epoch-header">
+    <div class="epoch-dot" style="background:#8b5e3c"></div>
+    <div style="flex:1">
+      <div class="epoch-name" style="color:#8b5e3c">Barock</div>
+      <div class="epoch-years">1600–1720</div>
+      <div class="epoch-tags">
+        <span class="tag" style="color:#8b5e3c;border-color:#8b5e3c44;background:#8b5e3c15">Vanitas</span>
+        <span class="tag" style="color:#8b5e3c;border-color:#8b5e3c44;background:#8b5e3c15">Carpe Diem</span>
+        <span class="tag" style="color:#8b5e3c;border-color:#8b5e3c44;background:#8b5e3c15">Antithetik</span>
+      </div>
+    </div>
+    <div class="toggle-icon">+</div>
+  </div>
+  <div class="epoch-body">
+    <div class="sec"><div class="sec-label">Merkmale</div>
+      <div class="merkmale">
+        <div class="merkmal">Gegensatzpaare: Diesseits ↔ Jenseits, Schein ↔ Sein</div>
+        <div class="merkmal">Vanitas-Motiv: Vergänglichkeit alles Irdischen</div>
+        <div class="merkmal">Carpe Diem: Genieße den Tag</div>
+        <div class="merkmal">Memento Mori: Bedenke den Tod</div>
+        <div class="merkmal">Religiöse Motive – Gott als Mittelpunkt</div>
+        <div class="merkmal">Affektensprache: Überschwang, Ausrufe</div>
+      </div>
+    </div>
+    <div class="sec"><div class="sec-label">Wichtige Vertreter</div>
+      <div class="vertreter-list">
+        <div class="vertreter" style="border-color:#8b5e3c"><div class="vname">Gryphius</div><div class="vwork">Tränen des Vaterlandes, Es ist alles eitel</div></div>
+        <div class="vertreter" style="border-color:#8b5e3c"><div class="vname">Opitz</div><div class="vwork">Buch von der deutschen Poeterey</div></div>
+        <div class="vertreter" style="border-color:#8b5e3c"><div class="vname">Grimmelshausen</div><div class="vwork">Simplicissimus</div></div>
+      </div>
+    </div>
+    <div class="sec"><div class="sec-label">Historischer Kontext</div>
+      <div class="geschichte-box"><ul>
+        <li>Dreißigjähriger Krieg (1618–1648): Protestanten vs. Katholiken</li>
+        <li>Absolutismus: Fürstenherrschaft, Zentralisierung</li>
+        <li>Große Pest, Massensterben → Vergänglichkeitsgefühl</li>
+      </ul></div>
+    </div>
+    <div class="sec"><div class="sec-label">🎯 Prüfungstipps</div>
+      <div class="tip-box"><ul>
+        <li>Antithetik erkennen und benennen (z.B. Schein vs. Sein)</li>
+        <li>Vanitas vs. Carpe Diem als Widerspruch erklären</li>
+        <li>Bezug zum Dreißigjährigen Krieg herstellen</li>
+      </ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- AUFKLÄRUNG -->
+<div class="epoch-card" onclick="this.classList.toggle('open')">
+  <div class="epoch-header">
+    <div class="epoch-dot" style="background:#4a7c9e"></div>
+    <div style="flex:1">
+      <div class="epoch-name" style="color:#4a7c9e">Aufklärung</div>
+      <div class="epoch-years">1685–1815</div>
+      <div class="epoch-tags">
+        <span class="tag" style="color:#4a7c9e;border-color:#4a7c9e44;background:#4a7c9e15">Vernunft</span>
+        <span class="tag" style="color:#4a7c9e;border-color:#4a7c9e44;background:#4a7c9e15">Bildung</span>
+        <span class="tag" style="color:#4a7c9e;border-color:#4a7c9e44;background:#4a7c9e15">Toleranz</span>
+      </div>
+    </div>
+    <div class="toggle-icon">+</div>
+  </div>
+  <div class="epoch-body">
+    <div class="sec"><div class="sec-label">Merkmale</div>
+      <div class="merkmale">
+        <div class="merkmal">„Sapere aude!" – Habe Mut, deinen Verstand zu benutzen (Kant)</div>
+        <div class="merkmal">Vernunft als höchste Instanz</div>
+        <div class="merkmal">Religionsfreiheit und Toleranz</div>
+        <div class="merkmal">Kritik an Monarchie, Hierarchie und Kirche</div>
+        <div class="merkmal">Aufklärung als sozialer Prozess</div>
+        <div class="merkmal">Individualismus, Bürgerlichkeit</div>
+      </div>
+    </div>
+    <div class="sec"><div class="sec-label">Wichtige Vertreter</div>
+      <div class="vertreter-list">
+        <div class="vertreter" style="border-color:#4a7c9e"><div class="vname">Immanuel Kant</div><div class="vwork">Kritik der reinen Vernunft</div></div>
+        <div class="vertreter" style="border-color:#4a7c9e"><div class="vname">Rousseau</div><div class="vwork">Gesellschaftsvertrag</div></div>
+        <div class="vertreter" style="border-color:#4a7c9e"><div class="vname">Lessing</div><div class="vwork">Nathan der Weise, Emilia Galotti</div></div>
+      </div>
+    </div>
+    <div class="sec"><div class="sec-label">Historischer Kontext</div>
+      <div class="geschichte-box"><ul>
+        <li>Absolutismus wird hinterfragt</li>
+        <li>Französische Revolution (1789) als Höhepunkt</li>
+        <li>Bürgerliches Selbstbewusstsein wächst</li>
+      </ul></div>
+    </div>
+    <div class="sec"><div class="sec-label">🎯 Prüfungstipps</div>
+      <div class="tip-box"><ul>
+        <li>Kants Formel „Sapere aude" kennen und erklären</li>
+        <li>Bezug zur Französischen Revolution herstellen</li>
+        <li>Aufklärung ↔ Sturm und Drang als Reaktion vergleichen</li>
+      </ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- STURM UND DRANG -->
+<div class="epoch-card" onclick="this.classList.toggle('open')">
+  <div class="epoch-header">
+    <div class="epoch-dot" style="background:#c05c3a"></div>
+    <div style="flex:1">
+      <div class="epoch-name" style="color:#c05c3a">Sturm und Drang</div>
+      <div class="epoch-years">1765–1790</div>
+      <div class="epoch-tags">
+        <span class="tag" style="color:#c05c3a;border-color:#c05c3a44;background:#c05c3a15">Genie</span>
+        <span class="tag" style="color:#c05c3a;border-color:#c05c3a44;background:#c05c3a15">Gefühl</span>
+        <span class="tag" style="color:#c05c3a;border-color:#c05c3a44;background:#c05c3a15">Rebellion</span>
+      </div>
+    </div>
+    <div class="toggle-icon">+</div>
+  </div>
+  <div class="epoch-body">
+    <div class="sec"><div class="sec-label">Merkmale</div>
+      <div class="merkmale">
+        <div class="merkmal">Gefühl wichtiger als reine Vernunft</div>
+        <div class="merkmal">Genie-Kult: Das schöpferische Individuum</div>
+        <div class="merkmal">Auflehnung gegen gesellschaftliche Normen</div>
+        <div class="merkmal">Leidenschaft, Natur, Heimat, Freiheit</div>
+        <div class="merkmal">Der tragische Held scheitert an der Gesellschaft</div>
+        <div class="merkmal">Natürliche, ungekünstelte Sprache</div>
+      </div>
+    </div>
+    <div class="sec"><div class="sec-label">Wichtige Vertreter</div>
+      <div class="vertreter-list">
+        <div class="vertreter" style="border-color:#c05c3a"><div class="vname">Goethe</div><div class="vwork">Die Leiden des jungen Werthers, Götz von Berlichingen</div></div>
+        <div class="vertreter" style="border-color:#c05c3a"><div class="vname">Schiller</div><div class="vwork">Die Räuber, Kabale und Liebe</div></div>
+        <div class="vertreter" style="border-color:#c05c3a"><div class="vname">Herder</div><div class="vwork">Sprachphilosophie, Volkslied</div></div>
+      </div>
+    </div>
+    <div class="sec"><div class="sec-label">Historischer Kontext</div>
+      <div class="geschichte-box"><ul>
+        <li>Reaktion auf Aufklärung und Absolutismus</li>
+        <li>Französische Revolution als Inspiration (Freiheitsideal)</li>
+        <li>Entstehung eines deutschen Nationalgefühls</li>
+      </ul></div>
+    </div>
+    <div class="sec"><div class="sec-label">🎯 Prüfungstipps</div>
+      <div class="tip-box"><ul>
+        <li>Sturm und Drang = Jugendphase von Goethe &amp; Schiller</li>
+        <li>Typisch: Genie-Held scheitert an der Gesellschaft</li>
+        <li>Werther: Sentimentaler Selbstmord = Gesellschaftskritik</li>
+        <li>Unterschied zur Klassik: Gefühl vs. Harmonie/Ideal</li>
+      </ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- WEIMARER KLASSIK -->
+<div class="epoch-card" onclick="this.classList.toggle('open')">
+  <div class="epoch-header">
+    <div class="epoch-dot" style="background:#6a8f5a"></div>
+    <div style="flex:1">
+      <div class="epoch-name" style="color:#6a8f5a">Weimarer Klassik</div>
+      <div class="epoch-years">1786–1832</div>
+      <div class="epoch-tags">
+        <span class="tag" style="color:#6a8f5a;border-color:#6a8f5a44;background:#6a8f5a15">Humanismus</span>
+        <span class="tag" style="color:#6a8f5a;border-color:#6a8f5a44;background:#6a8f5a15">Harmonie</span>
+        <span class="tag" style="color:#6a8f5a;border-color:#6a8f5a44;background:#6a8f5a15">Antike</span>
+      </div>
+    </div>
+    <div class="toggle-icon">+</div>
+  </div>
+  <div class="epoch-body">
+    <div class="sec"><div class="sec-label">Merkmale</div>
+      <div class="merkmale">
+        <div class="merkmal">Antike als Vorbild (Griechenland, Rom)</div>
+        <div class="merkmal">„Schöne Seele" als Ideal: sittliche Vollkommenheit</div>
+        <div class="merkmal">Harmonie von Vernunft und Gefühl</div>
+        <div class="merkmal">Bildungsgedanke: Mensch soll sich vervollkommnen</div>
+        <div class="merkmal">Klassische Formenstrenge (Maß, Struktur)</div>
+        <div class="merkmal">Universalismus: allgemeingültige Menschenwerte</div>
+      </div>
+    </div>
+    <div class="sec"><div class="sec-label">Wichtige Vertreter</div>
+      <div class="vertreter-list">
+        <div class="vertreter" style="border-color:#6a8f5a"><div class="vname">Goethe</div><div class="vwork">Faust I &amp; II, Iphigenie, Egmont</div></div>
+        <div class="vertreter" style="border-color:#6a8f5a"><div class="vname">Schiller</div><div class="vwork">Wallenstein, Maria Stuart, Wilhelm Tell</div></div>
+        <div class="vertreter" style="border-color:#6a8f5a"><div class="vname">Herder, Wieland</div><div class="vwork">Philosophie, Bildungsroman</div></div>
+      </div>
+    </div>
+    <div class="sec"><div class="sec-label">Historischer Kontext</div>
+      <div class="geschichte-box"><ul>
+        <li>Weimar als kulturelles Zentrum Deutschlands</li>
+        <li>Napoleonische Kriege erschüttern Europa</li>
+        <li>Französische Revolution zeigt Grenzen des Idealismus</li>
+        <li>Preußische Reformen nach Napoleon</li>
+      </ul></div>
+    </div>
+    <div class="sec"><div class="sec-label">🎯 Prüfungstipps</div>
+      <div class="tip-box"><ul>
+        <li>Goethe &amp; Schiller als das klassische Duo</li>
+        <li>„Schöne Seele" als Schlüsselbegriff kennen</li>
+        <li>Klassik vs. Romantik: Harmonie vs. Sehnsucht/Zerrissenheit</li>
+        <li>Faust-Motive: Wissensdrang, Schuld, Erlösung</li>
+      </ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- ROMANTIK -->
+<div class="epoch-card" onclick="this.classList.toggle('open')">
+  <div class="epoch-header">
+    <div class="epoch-dot" style="background:#7b5ea7"></div>
+    <div style="flex:1">
+      <div class="epoch-name" style="color:#7b5ea7">Romantik</div>
+      <div class="epoch-years">1795–1840</div>
+      <div class="epoch-tags">
+        <span class="tag" style="color:#7b5ea7;border-color:#7b5ea744;background:#7b5ea715">Sehnsucht</span>
+        <span class="tag" style="color:#7b5ea7;border-color:#7b5ea744;background:#7b5ea715">Traum</span>
+        <span class="tag" style="color:#7b5ea7;border-color:#7b5ea744;background:#7b5ea715">Blaue Blume</span>
+      </div>
+    </div>
+    <div class="toggle-icon">+</div>
+  </div>
+  <div class="epoch-body">
+    <div class="sec"><div class="sec-label">Merkmale</div>
+      <div class="merkmale">
+        <div class="merkmal">Sehnsucht nach dem Fernen, Unbekannten, Unerreichbaren</div>
+        <div class="merkmal">Traum und Unbewusstes als Erkenntnisquellen</div>
+        <div class="merkmal">Das Fantastische, Märchenhafte, Geheimnisvolle</div>
+        <div class="merkmal">Natur als beseeltes Wesen</div>
+        <div class="merkmal">„Blaue Blume" = Symbol der unerfüllten Sehnsucht</div>
+        <div class="merkmal">Doppelgänger, Nachtseite der Seele</div>
+        <div class="merkmal">Mittelalter als Idealbild (vs. Antike in der Klassik)</div>
+      </div>
+    </div>
+    <div class="sec"><div class="sec-label">Wichtige Vertreter</div>
+      <div class="vertreter-list">
+        <div class="vertreter" style="border-color:#7b5ea7"><div class="vname">Novalis</div><div class="vwork">Heinrich von Ofterdingen (Blaue Blume)</div></div>
+        <div class="vertreter" style="border-color:#7b5ea7"><div class="vname">E.T.A. Hoffmann</div><div class="vwork">Der Sandmann, Das Fräulein von Scuderi</div></div>
+        <div class="vertreter" style="border-color:#7b5ea7"><div class="vname">Eichendorff</div><div class="vwork">Aus dem Leben eines Taugenichts</div></div>
+        <div class="vertreter" style="border-color:#7b5ea7"><div class="vname">Gebrüder Grimm</div><div class="vwork">Kinder- und Hausmärchen</div></div>
+        <div class="vertreter" style="border-color:#7b5ea7"><div class="vname">Heine (Spätromantik)</div><div class="vwork">Buch der Lieder</div></div>
+      </div>
+    </div>
+    <div class="sec"><div class="sec-label">Historischer Kontext</div>
+      <div class="geschichte-box"><ul>
+        <li>Reaktion auf Klassik und Rationalismus</li>
+        <li>Napoleonische Eroberungskriege</li>
+        <li>Industrialisierung beginnt – Verlust der Naturwelt</li>
+        <li>Erwachender Nationalismus durch Napoleons Besatzung</li>
+      </ul></div>
+    </div>
+    <div class="sec"><div class="sec-label">🎯 Prüfungstipps</div>
+      <div class="tip-box"><ul>
+        <li>„Blaue Blume" als Leitmotiv erklären können</li>
+        <li>Romantik vs. Klassik: Sehnsucht vs. Harmonie/Maß</li>
+        <li>Doppelgänger und Nachtseiten der Seele (Hoffmann)</li>
+        <li>Natur ist beseelt – keine bloße Kulisse</li>
+      </ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- BIEDERMEIER & VORMÄRZ -->
+<div class="epoch-card" onclick="this.classList.toggle('open')">
+  <div class="epoch-header">
+    <div class="epoch-dot" style="background:#9a9a5a"></div>
+    <div style="flex:1">
+      <div class="epoch-name" style="color:#9a9a5a">Biedermeier &amp; Vormärz</div>
+      <div class="epoch-years">1815–1848</div>
+      <div class="epoch-tags">
+        <span class="tag" style="color:#9a9a5a;border-color:#9a9a5a44;background:#9a9a5a15">Rückzug</span>
+        <span class="tag" style="color:#9a9a5a;border-color:#9a9a5a44;background:#9a9a5a15">Restauration</span>
+        <span class="tag" style="color:#9a9a5a;border-color:#9a9a5a44;background:#9a9a5a15">Kritik</span>
+      </div>
+    </div>
+    <div class="toggle-icon">+</div>
+  </div>
+  <div class="epoch-body">
+    <div class="sec"><div class="sec-label">Merkmale</div>
+      <div class="merkmale">
+        <div class="merkmal">BIEDERMEIER: Rückzug ins Private, Familie, Harmonie</div>
+        <div class="merkmal">Bürgerliche Werte, Häuslichkeit, Natur</div>
+        <div class="merkmal">Unpolitisch – Ignorieren gesellschaftlicher Probleme</div>
+        <div class="merkmal">VORMÄRZ: Kritik an Politik und Kirche</div>
+        <div class="merkmal">Freiheit, Gleichheit, Pressefreiheit als Ziel</div>
+        <div class="merkmal">Trennung von Staat und Kirche gefordert</div>
+      </div>
+    </div>
+    <div class="sec"><div class="sec-label">Wichtige Vertreter</div>
+      <div class="vertreter-list">
+        <div class="vertreter" style="border-color:#9a9a5a"><div class="vname">Stifter (Biedermeier)</div><div class="vwork">Nachsommer, Brigitta</div></div>
+        <div class="vertreter" style="border-color:#9a9a5a"><div class="vname">Mörike (Biedermeier)</div><div class="vwork">Mozart auf der Reise nach Prag</div></div>
+        <div class="vertreter" style="border-color:#9a9a5a"><div class="vname">Büchner (Vormärz)</div><div class="vwork">Woyzeck, Dantons Tod</div></div>
+        <div class="vertreter" style="border-color:#9a9a5a"><div class="vname">Heine (Vormärz)</div><div class="vwork">Deutschland. Ein Wintermärchen</div></div>
+      </div>
+    </div>
+    <div class="sec"><div class="sec-label">Historischer Kontext</div>
+      <div class="geschichte-box"><ul>
+        <li>Wiener Kongress 1815: Restaurierter Absolutismus</li>
+        <li>Metternich-System: Zensur, Verfolgung von Liberalen</li>
+        <li>1848: Märzrevolution – Bürger fordern Mitsprache</li>
+        <li>Mehrheit zieht sich ins Private zurück (Biedermeier)</li>
+      </ul></div>
+    </div>
+    <div class="sec"><div class="sec-label">🎯 Prüfungstipps</div>
+      <div class="tip-box"><ul>
+        <li>Biedermeier ≠ Vormärz: Rückzug vs. Protest</li>
+        <li>Büchner als radikaler Vormärz-Autor</li>
+        <li>Woyzeck: erster armer Held der deutschen Literatur</li>
+        <li>Heine verbindet beide: romantisch &amp; politisch-kritisch</li>
+      </ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- REALISMUS & NATURALISMUS -->
+<div class="epoch-card" onclick="this.classList.toggle('open')">
+  <div class="epoch-header">
+    <div class="epoch-dot" style="background:#5a7a8a"></div>
+    <div style="flex:1">
+      <div class="epoch-name" style="color:#5a7a8a">Realismus &amp; Naturalismus</div>
+      <div class="epoch-years">1848–1900</div>
+      <div class="epoch-tags">
+        <span class="tag" style="color:#5a7a8a;border-color:#5a7a8a44;background:#5a7a8a15">Wirklichkeit</span>
+        <span class="tag" style="color:#5a7a8a;border-color:#5a7a8a44;background:#5a7a8a15">Milieu</span>
+        <span class="tag" style="color:#5a7a8a;border-color:#5a7a8a44;background:#5a7a8a15">Soziales</span>
+      </div>
+    </div>
+    <div class="toggle-icon">+</div>
+  </div>
+  <div class="epoch-body">
+    <div class="sec"><div class="sec-label">Merkmale</div>
+      <div class="merkmale">
+        <div class="merkmal">REALISMUS: Bürgerliches Leben als Literaturstoff</div>
+        <div class="merkmal">Wirklichkeitstreue, wissenschaftliche Darstellung</div>
+        <div class="merkmal">Leser soll selbst urteilen – keine Belehrung</div>
+        <div class="merkmal">NATURALISMUS: Milieu und Vererbung bestimmen Schicksal</div>
+        <div class="merkmal">Determinismus: Mensch als fremdbestimmtes Wesen</div>
+        <div class="merkmal">Soziale Frage: Elend der Industriearbeiter</div>
+      </div>
+    </div>
+    <div class="sec"><div class="sec-label">Wichtige Vertreter</div>
+      <div class="vertreter-list">
+        <div class="vertreter" style="border-color:#5a7a8a"><div class="vname">Fontane</div><div class="vwork">Effi Briest, Irrungen Wirrungen</div></div>
+        <div class="vertreter" style="border-color:#5a7a8a"><div class="vname">Storm</div><div class="vwork">Der Schimmelreiter</div></div>
+        <div class="vertreter" style="border-color:#5a7a8a"><div class="vname">Hauptmann (Naturalismus)</div><div class="vwork">Die Weber, Vor Sonnenaufgang</div></div>
+      </div>
+    </div>
+    <div class="sec"><div class="sec-label">Historischer Kontext</div>
+      <div class="geschichte-box"><ul>
+        <li>1848 Märzrevolution gescheitert → Desillusionierung</li>
+        <li>Industrialisierung und Verstädterung</li>
+        <li>Gründung des Deutschen Reiches 1871</li>
+        <li>Soziale Arbeiterfrage, Klassenkampf</li>
+      </ul></div>
+    </div>
+    <div class="sec"><div class="sec-label">🎯 Prüfungstipps</div>
+      <div class="tip-box"><ul>
+        <li>Realismus vs. Naturalismus: Poetisch vs. Milieu-Determinismus</li>
+        <li>Fontane: Gesellschaftskritik durch subtile Andeutung</li>
+        <li>Determinismus erklären: Schicksal durch Herkunft/Umwelt</li>
+        <li>Effi Briest: Gesellschaft zerstört das Individuum</li>
+      </ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODERNE & EXPRESSIONISMUS -->
+<div class="epoch-card" onclick="this.classList.toggle('open')">
+  <div class="epoch-header">
+    <div class="epoch-dot" style="background:#c07030"></div>
+    <div style="flex:1">
+      <div class="epoch-name" style="color:#c07030">Moderne &amp; Expressionismus</div>
+      <div class="epoch-years">1880–1925</div>
+      <div class="epoch-tags">
+        <span class="tag" style="color:#c07030;border-color:#c0703044;background:#c0703015">Ich-Auflösung</span>
+        <span class="tag" style="color:#c07030;border-color:#c0703044;background:#c0703015">Großstadt</span>
+        <span class="tag" style="color:#c07030;border-color:#c0703044;background:#c0703015">Aufbruch</span>
+      </div>
+    </div>
+    <div class="toggle-icon">+</div>
+  </div>
+  <div class="epoch-body">
+    <div class="sec"><div class="sec-label">Merkmale</div>
+      <div class="merkmale">
+        <div class="merkmal">MODERNE: Pessimismus, Dekadenz, Ich-Auflösung</div>
+        <div class="merkmal">Impressionismus: subjektive Wahrnehmung, Augenblick</div>
+        <div class="merkmal">Symbolismus, Neuromantik, Weltuntergangsstimmung</div>
+        <div class="merkmal">EXPRESSIONISMUS: Aufbruch, Krieg, chaotische Welt</div>
+        <div class="merkmal">Großstadt als bedrohlicher Raum</div>
+        <div class="merkmal">Widersprüchliche, verzerrte Darstellung</div>
+      </div>
+    </div>
+    <div class="sec"><div class="sec-label">Wichtige Vertreter</div>
+      <div class="vertreter-list">
+        <div class="vertreter" style="border-color:#c07030"><div class="vname">Kafka</div><div class="vwork">Die Verwandlung, Der Prozess, Das Schloss</div></div>
+        <div class="vertreter" style="border-color:#c07030"><div class="vname">Thomas Mann</div><div class="vwork">Buddenbrooks, Der Tod in Venedig</div></div>
+        <div class="vertreter" style="border-color:#c07030"><div class="vname">Benn (Expressionismus)</div><div class="vwork">Morgue, Lyrik</div></div>
+        <div class="vertreter" style="border-color:#c07030"><div class="vname">Trakl</div><div class="vwork">Grodek, Herbst</div></div>
+      </div>
+    </div>
+    <div class="sec"><div class="sec-label">Historischer Kontext</div>
+      <div class="geschichte-box"><ul>
+        <li>Industrialisierung, Aufrüstung</li>
+        <li>Erster Weltkrieg (1914–1918)</li>
+        <li>Weimarer Republik: Demokratie unter Druck</li>
+        <li>Aufstieg der Nationalsozialisten</li>
+      </ul></div>
+    </div>
+    <div class="sec"><div class="sec-label">🎯 Prüfungstipps</div>
+      <div class="tip-box"><ul>
+        <li>Kafka: Entfremdung, Bürokratie, Schuld ohne Ursache</li>
+        <li>Expressionismus = Reaktion auf Krieg und Großstadt</li>
+        <li>Ich-Auflösung als zentrales Motiv der Moderne</li>
+        <li>Thomas Mann: Verfall der bürgerlichen Familie = Buddenbrooks</li>
+      </ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- EXIL & INNERE EMIGRATION -->
+<div class="epoch-card" onclick="this.classList.toggle('open')">
+  <div class="epoch-header">
+    <div class="epoch-dot" style="background:#6a6aaa"></div>
+    <div style="flex:1">
+      <div class="epoch-name" style="color:#6a6aaa">Exil- &amp; Innere Emigration</div>
+      <div class="epoch-years">1933–1945</div>
+      <div class="epoch-tags">
+        <span class="tag" style="color:#6a6aaa;border-color:#6a6aaa44;background:#6a6aaa15">NS-Zeit</span>
+        <span class="tag" style="color:#6a6aaa;border-color:#6a6aaa44;background:#6a6aaa15">Widerstand</span>
+        <span class="tag" style="color:#6a6aaa;border-color:#6a6aaa44;background:#6a6aaa15">Subversion</span>
+      </div>
+    </div>
+    <div class="toggle-icon">+</div>
+  </div>
+  <div class="epoch-body">
+    <div class="sec"><div class="sec-label">Merkmale</div>
+      <div class="merkmale">
+        <div class="merkmal">EXILLITERATUR: Autoren fliehen aus NS-Deutschland</div>
+        <div class="merkmal">Warnen und aufklären über Nationalsozialismus</div>
+        <div class="merkmal">Verfolgung von Kritikern, Bücherverbrennungen 1933</div>
+        <div class="merkmal">INNERE EMIGRATION: Verschlüsselte NS-Kritik</div>
+        <div class="merkmal">Historische Stoffe als Tarnung</div>
+        <div class="merkmal">Rückzug in die Innerlichkeit</div>
+      </div>
+    </div>
+    <div class="sec"><div class="sec-label">Wichtige Vertreter</div>
+      <div class="vertreter-list">
+        <div class="vertreter" style="border-color:#6a6aaa"><div class="vname">Brecht (Exil)</div><div class="vwork">Mutter Courage, Leben des Galilei</div></div>
+        <div class="vertreter" style="border-color:#6a6aaa"><div class="vname">Seghers (Exil)</div><div class="vwork">Das siebte Kreuz</div></div>
+        <div class="vertreter" style="border-color:#6a6aaa"><div class="vname">Thomas Mann (Exil)</div><div class="vwork">Joseph und seine Brüder</div></div>
+        <div class="vertreter" style="border-color:#6a6aaa"><div class="vname">Kästner (Innere Emigration)</div><div class="vwork">Fabian</div></div>
+      </div>
+    </div>
+    <div class="sec"><div class="sec-label">Historischer Kontext</div>
+      <div class="geschichte-box"><ul>
+        <li>Machtergreifung der Nationalsozialisten 1933</li>
+        <li>Bücherverbrennung 1933</li>
+        <li>Holocaust, Zweiter Weltkrieg 1939–1945</li>
+        <li>Verfolgung und Ermordung von Intellektuellen</li>
+      </ul></div>
+    </div>
+    <div class="sec"><div class="sec-label">🎯 Prüfungstipps</div>
+      <div class="tip-box"><ul>
+        <li>Exil vs. Innere Emigration: Außen vs. versteckter Widerstand</li>
+        <li>Bücherverbrennung als Symbol der Zensur</li>
+        <li>Brecht: Episches Theater = Verfremdungseffekt (V-Effekt)</li>
+        <li>Literatur als politische Verantwortung</li>
+      </ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- TRÜMMERLITERATUR -->
+<div class="epoch-card" onclick="this.classList.toggle('open')">
+  <div class="epoch-header">
+    <div class="epoch-dot" style="background:#888860"></div>
+    <div style="flex:1">
+      <div class="epoch-name" style="color:#888860">Trümmerliteratur &amp; Nachkrieg</div>
+      <div class="epoch-years">1945–1965</div>
+      <div class="epoch-tags">
+        <span class="tag" style="color:#888860;border-color:#88886044;background:#88886015">Schuldfrage</span>
+        <span class="tag" style="color:#888860;border-color:#88886044;background:#88886015">Kahlschlag</span>
+        <span class="tag" style="color:#888860;border-color:#88886044;background:#88886015">Neuanfang</span>
+      </div>
+    </div>
+    <div class="toggle-icon">+</div>
+  </div>
+  <div class="epoch-body">
+    <div class="sec"><div class="sec-label">Merkmale</div>
+      <div class="merkmale">
+        <div class="merkmal">Schuldfrage: Kollektivschuld vs. Mitläufer</div>
+        <div class="merkmal">Kahlschlagstil: einfache, schmucklose Sprache</div>
+        <div class="merkmal">Zerstörte Städte, tote und vermisste Freunde</div>
+        <div class="merkmal">Heimkehrerproblematik, Kriegstrauma</div>
+        <div class="merkmal">Gruppe 47 als literarische Plattform</div>
+        <div class="merkmal">Bewusster Stilbruch mit NS-Pathos</div>
+      </div>
+    </div>
+    <div class="sec"><div class="sec-label">Wichtige Vertreter</div>
+      <div class="vertreter-list">
+        <div class="vertreter" style="border-color:#888860"><div class="vname">Borchert</div><div class="vwork">Draußen vor der Tür, Kurzgeschichten</div></div>
+        <div class="vertreter" style="border-color:#888860"><div class="vname">Böll</div><div class="vwork">Wo warst du, Adam?, Ansichten eines Clowns</div></div>
+        <div class="vertreter" style="border-color:#888860"><div class="vname">Gruppe 47</div><div class="vwork">Grass, Bachmann, Enzensberger</div></div>
+      </div>
+    </div>
+    <div class="sec"><div class="sec-label">Historischer Kontext</div>
+      <div class="geschichte-box"><ul>
+        <li>Ende des Zweiten Weltkriegs 1945</li>
+        <li>Besatzung durch Alliierte, BRD/DDR-Teilung 1949</li>
+        <li>Nürnberger Prozesse, Schuldfrage</li>
+        <li>Wirtschaftswunder in den 1950ern</li>
+      </ul></div>
+    </div>
+    <div class="sec"><div class="sec-label">🎯 Prüfungstipps</div>
+      <div class="tip-box"><ul>
+        <li>Kahlschlagstil: Stilbruch mit NS-Pathos erklären</li>
+        <li>Borchert: Beckmann als traumatisierter Heimkehrer</li>
+        <li>Schuldfrage: Literatur verarbeitet kollektive Schuld</li>
+        <li>Gruppe 47 als Stichwort nennen können</li>
+      </ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- POSTMODERNE -->
+<div class="epoch-card" onclick="this.classList.toggle('open')">
+  <div class="epoch-header">
+    <div class="epoch-dot" style="background:#4a8a7a"></div>
+    <div style="flex:1">
+      <div class="epoch-name" style="color:#4a8a7a">Postmoderne</div>
+      <div class="epoch-years">1980–heute</div>
+      <div class="epoch-tags">
+        <span class="tag" style="color:#4a8a7a;border-color:#4a8a7a44;background:#4a8a7a15">Ironie</span>
+        <span class="tag" style="color:#4a8a7a;border-color:#4a8a7a44;background:#4a8a7a15">Vielstimmigkeit</span>
+        <span class="tag" style="color:#4a8a7a;border-color:#4a8a7a44;background:#4a8a7a15">Experiment</span>
+      </div>
+    </div>
+    <div class="toggle-icon">+</div>
+  </div>
+  <div class="epoch-body">
+    <div class="sec"><div class="sec-label">Merkmale</div>
+      <div class="merkmale">
+        <div class="merkmal">Unterschiedliche Erzählperspektiven gleichzeitig</div>
+        <div class="merkmal">Ironie, Selbstreflexivität, Metafiktion</div>
+        <div class="merkmal">Intertextualität: Anspielungen auf andere Werke</div>
+        <div class="merkmal">Keine einheitliche Wahrheit – Perspektivenvielfalt</div>
+        <div class="merkmal">Hybride Genres: Mischung aus Stilen</div>
+        <div class="merkmal">Sprachexperimente</div>
+      </div>
+    </div>
+    <div class="sec"><div class="sec-label">Wichtige Vertreter</div>
+      <div class="vertreter-list">
+        <div class="vertreter" style="border-color:#4a8a7a"><div class="vname">Dürrenmatt</div><div class="vwork">Der Besuch der alten Dame, Die Physiker</div></div>
+        <div class="vertreter" style="border-color:#4a8a7a"><div class="vname">Süskind</div><div class="vwork">Das Parfum</div></div>
+        <div class="vertreter" style="border-color:#4a8a7a"><div class="vname">Bernhard</div><div class="vwork">Theaterstücke, Prosa</div></div>
+      </div>
+    </div>
+    <div class="sec"><div class="sec-label">Historischer Kontext</div>
+      <div class="geschichte-box"><ul>
+        <li>Ende des Kalten Krieges</li>
+        <li>Wiedervereinigung 1990</li>
+        <li>Globalisierung und Mediengesellschaft</li>
+      </ul></div>
+    </div>
+    <div class="sec"><div class="sec-label">🎯 Prüfungstipps</div>
+      <div class="tip-box"><ul>
+        <li>Dürrenmatt: Tragikomödie – Tragödie mit komischen Mitteln</li>
+        <li>Intertextualität als Begriff erklären können</li>
+        <li>Metafiktion: Text reflektiert sich selbst als Text</li>
+      </ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- EPOCHENVERGLEICHE -->
+<div class="compare-section">
+  <div class="compare-title">Epochenvergleiche für die Prüfung</div>
+
+  <div class="compare-card">
+    <h4>Aufklärung vs. Sturm und Drang</h4>
+    <div class="vs-grid">
+      <div class="vs-side" style="border-color:#4a7c9e"><h5 style="color:#4a7c9e">Aufklärung</h5><ul>
+        <li>Vernunft als höchste Instanz</li><li>Gesellschaftlicher Optimismus</li><li>Regeln und Normen</li><li>Universalismus</li>
+      </ul></div>
+      <div class="vs-side" style="border-color:#c05c3a"><h5 style="color:#c05c3a">Sturm und Drang</h5><ul>
+        <li>Gefühl wichtiger als Vernunft</li><li>Auflehnung gegen Normen</li><li>Genie-Kult: Individuum</li><li>Rebellion gegen Autoritäten</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="compare-card">
+    <h4>Klassik vs. Romantik</h4>
+    <div class="vs-grid">
+      <div class="vs-side" style="border-color:#6a8f5a"><h5 style="color:#6a8f5a">Klassik</h5><ul>
+        <li>Harmonie von Vernunft &amp; Gefühl</li><li>Antike als Vorbild</li><li>Schöne Seele als Ideal</li><li>Maß und Form</li>
+      </ul></div>
+      <div class="vs-side" style="border-color:#7b5ea7"><h5 style="color:#7b5ea7">Romantik</h5><ul>
+        <li>Sehnsucht &amp; Zerrissenheit</li><li>Mittelalter als Vorbild</li><li>Traum und Unbewusstes</li><li>Das Geheimnisvolle</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="compare-card">
+    <h4>Biedermeier vs. Vormärz</h4>
+    <div class="vs-grid">
+      <div class="vs-side" style="border-color:#9a9a5a"><h5 style="color:#9a9a5a">Biedermeier</h5><ul>
+        <li>Rückzug ins Private</li><li>Familie und Häuslichkeit</li><li>Unpolitisch, konservativ</li><li>Ignoriert soziale Probleme</li>
+      </ul></div>
+      <div class="vs-side" style="border-color:#c05c3a"><h5 style="color:#c05c3a">Vormärz</h5><ul>
+        <li>Politisches Engagement</li><li>Kritik an Zensur &amp; Absolutismus</li><li>Freiheit, Demokratie</li><li>Revolution angestrebt (1848)</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="compare-card">
+    <h4>Realismus vs. Naturalismus</h4>
+    <div class="vs-grid">
+      <div class="vs-side" style="border-color:#5a7a8a"><h5 style="color:#5a7a8a">Realismus</h5><ul>
+        <li>Poetische Verklärung</li><li>Bürgerliche Gesellschaft</li><li>Leser urteilt selbst</li><li>Subtile Gesellschaftskritik</li>
+      </ul></div>
+      <div class="vs-side" style="border-color:#8b5e3c"><h5 style="color:#8b5e3c">Naturalismus</h5><ul>
+        <li>Milieu-Determinismus</li><li>Arbeiterklasse als Thema</li><li>Vererbung bestimmt Schicksal</li><li>Soziale Frage im Vordergrund</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="compare-card">
+    <h4>Exilliteratur vs. Innere Emigration</h4>
+    <div class="vs-grid">
+      <div class="vs-side" style="border-color:#6a6aaa"><h5 style="color:#6a6aaa">Exilliteratur</h5><ul>
+        <li>Autoren verlassen Deutschland</li><li>Direkte NS-Kritik möglich</li><li>Warnen und aufklären</li><li>z.B. Brecht, Seghers, Mann</li>
+      </ul></div>
+      <div class="vs-side" style="border-color:#888860"><h5 style="color:#888860">Innere Emigration</h5><ul>
+        <li>Autoren bleiben in Deutschland</li><li>Verschlüsselte Kritik</li><li>Historische Stoffe als Tarnung</li><li>z.B. Kästner, Carossa</li>
+      </ul></div>
+    </div>
+  </div>
+
+</div><!-- end compare-section -->
+</div><!-- end content -->
+
+</body>
+</html>
